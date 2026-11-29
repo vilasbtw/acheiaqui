@@ -54,6 +54,24 @@ na IA.
 atacante. No pior caso, o item ficou sem categoria. Isso confirma a defesa principal: a resposta só é aceita se
 for uma categoria da lista.
 
+## Comparação de modelos (21/11/2026, Groq, prompt v2)
+
+| Modelo | Acurácia | Cobertura | Latência mediana | Latência p95 | Relatório |
+| --- | --- | --- | --- | --- | --- |
+| `openai/gpt-oss-20b` (em produção) | 86,2% a 87,5% (2 rodadas) | 98,8% a 100% | 0,66 a 0,68 s | 0,89 a 0,98 s | `..._openai-gpt-oss-20b-prompt-v2*.md` |
+| `openai/gpt-oss-120b` | **93,8%** (75 de 80) | 100% | 0,78 s | 1,05 s | `2026-11-21_openai-gpt-oss-120b-prompt-v2.md` |
+| `qwen/qwen3.8-27b` | 92,5% (74 de 80) | 100% | 0,64 s | 1,37 s | `2026-11-21_qwen-qwen3-8-27b-prompt-v2.md` |
+
+- Os dois modelos maiores acertam **4 a 6 casos a mais** que o `gpt-oss-20b`. Isso é mais que a variação entre
+  rodadas medida antes (2 a 3 casos), então a vantagem parece real. Mas cada um rodou **uma vez só**: para afirmar
+  com segurança, rode cada um mais 2 vezes.
+- Entre o `gpt-oss-120b` e o `qwen3.8-27b` a diferença é de **1 caso**: empate técnico.
+- A latência dos três fica abaixo de 1,5 s, longe do limite de 8 s.
+- Os erros que sobram são quase todos os itens ambíguos de sempre (necessaire, carteira, guarda-chuva, caneca).
+  Um erro novo nos dois: "Calculadora científica" virou Material escolar, o que é discutível.
+- Trocar o modelo em produção é só mudar `IA_MODEL` no Render, sem mexer no código. Antes, confira no painel do
+  Groq se a cota gratuita do modelo novo aguenta o uso (os modelos maiores costumam ter cota menor).
+
 ## Acurácia com dados reais (correções da CAE)
 
 Desde a migração 0010, o registro guarda o que a IA sugeriu (`itens.categoria_ia_id`). Quando a CAE corrige a
@@ -75,6 +93,5 @@ categoria deles veio da IA.
 
 ## Próximos passos
 
-- Comparar o `gpt-oss-120b` e o `qwen3.8-27b` (disponíveis no Groq em 21/11/2026).
 - Rodar cada configuração 3 vezes e apresentar a média e a variação.
 - Revisar os itens ambíguos: renomear as categorias (ex.: "Garrafas, marmitas e utensílios") ou ajustar os rótulos.
