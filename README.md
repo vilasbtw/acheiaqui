@@ -1,10 +1,10 @@
 # Achei Aqui
 
-Portal web para registro e consulta de itens achados e perdidos. O sistema traz transparência no processo de devolução e conta com um agente de Inteligência Artificial para identificar correspondências automáticas entre itens perdidos e encontrados.
+Portal web para registro e consulta de itens achados e perdidos. O sistema traz transparência no processo de devolução e usa Inteligência Artificial para sugerir a categoria dos itens e ajudar a CAE a comparar itens perdidos e encontrados. A CAE sempre confirma a correspondência.
 
 ## Tecnologias
 
-O projeto utiliza Python, FastAPI, SQLAlchemy e Supabase no backend. O frontend é construído com HTML, CSS e JavaScript. A inteligência artificial atua na comparação semântica de descrições para gerar alertas automáticos.
+O projeto utiliza Python, FastAPI, SQLAlchemy e Supabase no backend. O frontend é construído com HTML, CSS e JavaScript. A inteligência artificial sugere categorias e dá uma nota (alta, média ou baixa) às possíveis correspondências já filtradas por regras. Quando a CAE confirma uma delas, quem perdeu o item recebe um aviso por e-mail, se tiver pedido.
 
 ## Como rodar pela primeira vez
 
@@ -40,3 +40,9 @@ cd C:\Pagani\acheiaqui\frontend
 python -m http.server 5500
 
 Acesse o endereço localhost:5500 no seu navegador.
+
+## Licença
+
+Copyright 2026 Kaique Vilas Boa, Kauany das Graças e Evelyn Theodoro.
+
+Este projeto está licenciado sob a [Apache License 2.0](LICENSE). Os créditos estão no arquivo [NOTICE](NOTICE). As bibliotecas de terceiros mantêm as próprias licenças. A licença não concede direitos sobre o nome, a marca ou o logotipo do IFSP.
